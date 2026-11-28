@@ -3,21 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classic play</title>
+    <meta name="theme-color" content="#090b12">
+    <title>Classic-Play</title>
     <link rel="stylesheet" href="game.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Classic play</h1>
-        <div class="game-selector">
-            <button onclick="switchGame('snake')" id="btn-snake" class="active">Pixel Snake</button>
-            <button onclick="switchGame('space')" id="btn-space">Space Defender</button>
+    <main class="container">
+        <p class="eyebrow">Classic-Play</p>
+        <h1>Pick a game</h1>
+
+        <nav class="game-selector" aria-label="Choose a game">
+            <button onclick="switchGame('snake')" id="btn-snake" class="active" type="button">
+                <span class="game-icon" aria-hidden="true">🐍</span>
+                <span><span class="game-name">Pixel Snake</span>
+            </button>
+            <button onclick="switchGame('space')" id="btn-space" type="button">
+                <span class="game-icon" aria-hidden="true">✦</span>
+                <span><span class="game-name">Space Defender</span>
+            </button>
+        </nav>
+
+        <div class="scoreboard">Score <span aria-hidden="true">·</span> <span id="score">0</span></div>
+
+        <div class="board-wrap">
+            <canvas id="gamecanvas" width="400" height="400" aria-label="Game board"></canvas>
         </div>
-        <div class="scoreboard">Score: <span id="score">0</span></div>
-        <canvas id="gamecanvas" width="400" height="400"></canvas>
         <p id="controls-text" class="controls">Use arrow keys or WASD to move the snake.</p>
-    </div>
+    </main>
     <script src="game.js"></script>
-    <script src="space.js"></script> 
+    <script src="space.js"></script>
 </body>
 </html>
