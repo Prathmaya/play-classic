@@ -144,3 +144,70 @@ h1{
         font-size: 10px;
     }
 }
+
+.board-wrap{
+    position:relative;
+}
+
+.game-over{
+    position:absolute;
+    inset:8px;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:16px;
+    background:rgba(8,9,12,.86);
+    border-radius:8px;
+}
+
+.game-over.visible{
+    display:flex;
+}
+
+.restart-card{
+    width:min(100%,290px);
+    padding:24px 18px;
+    background:#20232a;
+    border:3px solid #9b83e6;
+    border-radius:4px;
+    box-shadow:6px 6px 0 #11131a;
+    font-family: "courier new", monospace;
+}
+
+.game-over-label{
+    margin:0 0 10px;
+    color:#f3ce62;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.restart-card h2{
+    margin: 0;
+    font-size:27px;
+}
+
+.final-score{
+    margin:12px 0 20px;
+    color: #c4c9d5;
+}
+
+#restart-button{
+    padding:11px 16px;
+    color:#17131f;
+    background:#b7a3ff;
+    border:0;
+    border-radius:2px;
+    box-shadow:4px 4px 0 #7159bd;
+    font: bold 14px "courier new", monospace;
+    cursor:pointer;
+}
+
+#restart-button:hover{
+    background: #c9baff;
+}
+
+#restart-button:active{
+    transform:translate(2px,2px);
+    box-shadow:2px 2px 0 #7159bd;
+}
