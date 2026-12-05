@@ -13,8 +13,30 @@ let foodX = 5;
 let foodY = 5;
 let snakeScore = 0;
 
+function showGameOverScreen(finalScore){
+    document.getElementById("final-score").innerText=finalScore;
+
+    const menu=document.getElementById("game-over");
+    menu.classList.add("visible");
+    menu.setAttribute("aria-hidden","false");
+
+    document.getElementById("restart-button").focus();
+}
+
+function restartCurrentGame(){
+    switchGame(currentGame);
+}
+
+function endSnakeGame(){
+    clearInterval(snakeInterval);
+    showGameOverScreen(snakeScore);
+}
+
 function switchGame(gameName) {
     currentGame = gameName;
+    const menu=document.getElementById("game-over");
+    menu.classList.remove("visible");
+    menu.setAttribute("aria-hidden","true");
     document.getElementById("score").innerText = "0";
     document.getElementById("btn-snake").classList.remove("active");
     document.getElementById("btn-space").classList.remove("active");
@@ -47,7 +69,7 @@ function updateSnake() {
     if (head.y >= tilecount) head.y = 0;
     for (let i = 0; i < snake.length; i++) {
         if (head.x === snake[i].x && head.y === snake[i].y) {
-            resetSnakeGame();
+            endSnakeGame();
             return;
         }
     }
