@@ -1,6 +1,7 @@
 let spaceLoopId;
 let spaceScore = 0;
 let spaceHighscore = parseInt(localStorage.getItem("space_high_score")) || 0;
+let spaceGameOver=false;
 
 const player = {
     x: 200 - 15,
@@ -44,6 +45,11 @@ window.addEventListener("keyup", (e) => {
         spaceKeys[e.key] = false;
     }
 });
+
+function endSpaceGame(){
+    spaceGameOver=true;
+    showGameOverScreen(spaceScore);
+}
 
 function updateSpace() {
     if ((spaceKeys["ArrowLeft"] || spaceKeys["a"] || spaceKeys["A"]) && player.x > 0) {
@@ -101,10 +107,7 @@ function updateSpace() {
             }
         }
         if (spaceEnemies[i] && spaceEnemies[i].y > 400) {
-            spaceScore = 0;
-            spaceEnemies = [];
-            spaceBullets = [];
-            player.x = 200 - 15;
+            endSpaceGame();
             break;
         }
     }
@@ -140,14 +143,18 @@ function drawSpace() {
 }
 
 function spaceLoop() {
-    if (currentGame === "space") {
+    if (currentGame==="space"&&!spaceGameOver){
         updateSpace();
         drawSpace();
-        spaceLoopId = requestAnimationFrame(spaceLoop);
+
+        if (!spaceGameOver){
+            spaceLoopId=requestAnimationFrame(spaceLoop);
+        }
     }
 }
 
 window.startSpaceGame = function () {
+    spaceGameOver=false;
     spaceScore = 0;
     spaceBullets = [];
     spaceEnemies = [];
