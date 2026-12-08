@@ -37,3 +37,6 @@ How does it look now? Well, something like this:
   </tr>
 
 </table>
+
+#Update:
+Hopefully fixed food generation so it doesn't spawn inside the snake
