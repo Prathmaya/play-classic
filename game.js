@@ -84,19 +84,42 @@ function updateSnake() {
 }
 
 function drawSnake() {
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#7300ff";
-    snake.forEach((part) => {
-        ctx.fillRect(part.x * gridsize, part.y * gridsize, gridsize - 2, gridsize - 2);
+    const boardColor=getComputedStyle(document.body)
+        .getPropertyValue("--board-color")
+        .trim();
+
+    ctx.fillStyle=document.body.dataset.theme==="light"?"#e8edf5":"#000000";
+    ctx.fillRect(0,0, canvas.width,canvas.height)
+
+    ctx.fillStyle="#7300ff";
+    snake.forEach((part)=>{
+        ctx.fillRect(part.x*gridsize,part.y*gridsize,gridsize-2,gridsize-2);
     });
-    ctx.fillStyle = "#ff0055";
-    ctx.fillRect(foodX * gridsize, foodY * gridsize, gridsize - 2, gridsize - 2);
+
+    if(foodX!==null && foodY!==null){
+        ctx.fillStyle="#ff0055";
+        ctx.fillRect(foodX*gridsize,foodY*gridsize,gridsize-2,gridsize-2);
+    }
 }
 
 function generateFood() {
-    foodX = Math.floor(Math.random() * tilecount);
-    foodY = Math.floor(Math.random() * tilecount);
+    const freeSpaces=[];
+
+    for(let y=0;y<tilecount;y++){
+        for(let x=0;x<tilecount;x++){
+            const occupied=snake.some(part=>part.x ===x && part.y === y);
+            if(!occupied) freeSpaces.push({x,y});
+        }
+    }
+    if(freeSpaces.length===0){
+        foodX=null;
+        foodY=null;
+        return;
+    }
+
+    const spot=freeSpaces[Math.floor(Math.random()*freeSpaces.length)];
+    foodX=spot.x;
+    foodY=spot.y;
 }
 
 function resetSnakeGame() {
